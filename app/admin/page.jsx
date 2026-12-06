@@ -34,6 +34,18 @@ export default function Admin() {
   const [filter, setFilter] = useState("all");
   const [migrationBusy, setMigrationBusy] = useState(false);
   const [migrationMessage, setMigrationMessage] = useState("");
+  const [inviteMessage, setInviteMessage] = useState("");
+
+  async function copyProviderInvite() {
+    const url = `${window.location.origin}/signup?role=mechanic`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setInviteMessage("Provider signup link copied. Send it to the mechanic.");
+    } catch {
+      setInviteMessage(url);
+    }
+  }
+
 
   async function refresh() {
     const [nextBookings, nextMechs, nextTotals, nextApplications] = await Promise.all([
@@ -93,6 +105,36 @@ export default function Admin() {
 
   return (
     <AppShell items={NAV} active="Dispatch / Admin">
+      <section className="rounded-xl border border-brand-amber/30 bg-navy-light p-5 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-base font-semibold">Add a provider</p>
+            <p className="mt-1 text-sm text-gray-400">
+              Share the provider signup link with a mechanic. They create their own account and submit an application;
+              you can verify their details and approve access below.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={copyProviderInvite}
+              className="rounded-lg bg-brand-amber px-4 py-2.5 text-sm font-semibold text-navy transition hover:brightness-110"
+            >
+              Copy signup link
+            </button>
+            <Link
+              href="/signup?role=mechanic"
+              target="_blank"
+              className="rounded-lg border border-navy-border px-4 py-2.5 text-sm font-semibold text-gray-200 transition hover:bg-white/5"
+            >
+              Preview form
+            </Link>
+          </div>
+        </div>
+        {inviteMessage && (
+          <p className="mt-3 break-all text-xs text-brand-amber" role="status">{inviteMessage}</p>
+        )}
+      </section>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         <Card icon={Inbox} label="Total requests" value={totals.bookings} />
         <Card icon={ShieldCheck} label="Open" value={totals.open} tint="text-brand-amber bg-brand-amber/10" />
