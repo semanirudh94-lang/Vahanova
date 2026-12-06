@@ -6,7 +6,7 @@ import ScreenWait from "@/components/ScreenWait";
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Inbox, Users, Wrench, IndianRupee, ShieldCheck } from "lucide-react";
 import AppShell from "@/components/AppShell";
-import { allBookings, mechanics, assignBooking, stats, currentUser, isLive, migrateLegacyPublicRatings } from "@/lib/db";
+import { allBookings, mechanics, assignBooking, stats, currentUser, isLive, migrateLegacyPublicRatings, providerApplications, reviewProviderApplication } from "@/lib/db";
 import { SITE } from "@/data/site";
 import { STATUS_LABEL, STATUS_TINT } from "@/data/services";
 
@@ -28,15 +28,33 @@ export default function Admin() {
   const [user, setUser] = useState(null);
   const [bookings, setBookings] = useState([]);
   const [mechs, setMechs] = useState([]);
+  const [applications, setApplications] = useState([]);
+  const [reviewingId, setReviewingId] = useState("");
   const [totals, setTotals] = useState(null);
   const [filter, setFilter] = useState("all");
   const [migrationBusy, setMigrationBusy] = useState(false);
   const [migrationMessage, setMigrationMessage] = useState("");
 
   async function refresh() {
-    setBookings(await allBookings());
-    setMechs(await mechanics());
-    setTotals(await stats());
+    const [nextBookings, nextMechs, nextTotals, nextApplications] = await Promise.all([
+      allBookings(), mechanics(), stats(), providerApplications(),
+    ]);
+    setBookings(nextBookings);
+    setMechs(nextMechs);
+    setTotals(nextTotals);
+    setApplications(nextApplications);
+  }
+
+  async function reviewApplication(id, approved) {
+    setReviewingId(id);
+    try {
+      await reviewProviderApplication(id, approved);
+      await refresh();
+    } catch (error) {
+      window.alert(error?.message || "Could not update this application. Please try again.");
+    } finally {
+      setReviewingId("");
+    }
   }
 
   useEffect(() => {
@@ -157,6 +175,36 @@ export default function Admin() {
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div className="rounded-xl border border-brand-amber/30 bg-navy-light p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-semibold">Provider applications</p>
+            <p className="mt-1 text-xs text-gray-500">Anyone can apply. Verify the applicant and their contact details before approving provider access.</p>
+          </div>
+          <span className="rounded-full bg-brand-amber/10 px-3 py-1 text-xs font-semibold text-brand-amber">{applications.length} pending</span>
+        </div>
+        <div className="mt-4 space-y-3">
+          {applications.length === 0 && <p className="text-sm text-gray-500">No provider applications waiting for review.</p>}
+          {applications.map((app) => (
+            <div key={app.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-navy p-4">
+              <div>
+                <p className="font-medium">{app.name || "Name not added"}</p>
+                <p className="text-xs text-gray-400">{app.email || "No email"} · {app.phone || "No phone"}</p>
+                <p className="mt-1 text-[11px] text-gray-500">Applied: {app.providerRequestedAt ? new Date(app.providerRequestedAt).toLocaleString() : "Date unavailable"}</p>
+              </div>
+              <div className="flex gap-2">
+                <button disabled={!!reviewingId} onClick={() => reviewApplication(app.id, false)} className="rounded-lg border border-navy-border px-3 py-2 text-xs text-gray-300 disabled:opacity-50">
+                  {reviewingId === app.id ? "Saving…" : "Decline"}
+                </button>
+                <button disabled={!!reviewingId} onClick={() => reviewApplication(app.id, true)} className="rounded-lg bg-brand-amber px-3 py-2 text-xs font-bold text-navy disabled:opacity-50">
+                  Approve provider
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

@@ -67,8 +67,8 @@ export default function Profile() {
     setBusy(true);
     setError("");
     try {
-      await updateProfile({ name: name.trim(), phone: digits ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : "" });
-      router.push(user.role === "mechanic" ? "/mechanic" : "/dashboard");
+      const updated = await updateProfile({ name: name.trim(), phone: digits ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : "" });
+      router.push(updated?.providerStatus === "pending" ? "/provider-pending" : updated?.role === "mechanic" ? "/mechanic" : "/dashboard");
     } catch (err) {
       setError(err?.message || "We couldn't save these details. Please try again.");
       setBusy(false);

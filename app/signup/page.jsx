@@ -44,7 +44,7 @@ export default function Signup() {
     try {
       if (isLive) await signUpEmailPassword(details.email, password);
       const u = await login(details);
-      router.push(u?.name ? (u.role === "mechanic" ? "/mechanic" : "/dashboard") : "/profile");
+      router.push(!u?.name ? "/profile" : u?.providerStatus === "pending" ? "/provider-pending" : u.role === "mechanic" ? "/mechanic" : "/dashboard");
     } catch (err) {
       setError(friendlyAuthError(err));
       setBusy(false);
