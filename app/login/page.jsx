@@ -35,7 +35,7 @@ export default function Login() {
       if (isLive) await signInEmailPassword(details.email, password);
       const u = await login(details);
       // Land them where their account actually lives, not where the tab guessed.
-      router.push(u?.name ? (u.role === "mechanic" ? "/mechanic" : "/dashboard") : "/profile");
+      router.push(u?.providerStatus === "pending" ? "/provider-pending" : u?.name ? (u.role === "mechanic" ? "/mechanic" : "/dashboard") : "/profile");
     } catch (err) {
       setError(friendlyAuthError(err));
       setBusy(false);
