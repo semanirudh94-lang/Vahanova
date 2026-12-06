@@ -32,7 +32,17 @@ service cloud.firestore {
           && request.resource.data.email == resource.data.email
           && request.resource.data.jobs == resource.data.jobs
           && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['name', 'phone', 'area', 'coord', 'upi']));
+            .hasOnly(['name', 'phone', 'area', 'coord', 'upi']))
+        // Applicants may submit or resubmit an application, but cannot approve
+        // themselves or alter their account role.
+        || (signedIn() && request.auth.uid == id
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.jobs == resource.data.jobs
+          && request.resource.data.providerStatus == 'pending'
+          && request.resource.data.providerRequestedAt is string
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['providerStatus', 'providerRequestedAt']));
       allow delete: if isOwner();
     }
     match /publicProviders/{id} {
