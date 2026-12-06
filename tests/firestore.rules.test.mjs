@@ -183,6 +183,39 @@ test("new users cannot grant themselves provider role", async () => {
   await assertFails(setDoc(doc(selfPromotedDb, "users", "self-promoted"), { role: "mechanic" }));
 });
 
+test("any signed-in user may submit a provider application but cannot approve themselves", async () => {
+  await seed();
+  const applicantDb = env.authenticatedContext("applicant-1", { email: "applicant@example.com" }).firestore();
+  const selfPromotedDb = env.authenticatedContext("applicant-2", { email: "applicant2@example.com" }).firestore();
+
+  await assertSucceeds(setDoc(doc(applicantDb, "users", "applicant-1"), {
+    role: "customer",
+    email: "applicant@example.com",
+    providerStatus: "pending",
+    providerRequestedAt: "2026-12-06T10:00:00.000Z",
+  }));
+  await assertFails(setDoc(doc(selfPromotedDb, "users", "applicant-2"), {
+    role: "mechanic",
+    email: "applicant2@example.com",
+    providerStatus: "approved",
+  }));
+});
+
+test("existing customers may request provider review but cannot change their role", async () => {
+  await seed();
+  const customerDb = env.authenticatedContext("customer-1", { email: "customer@example.com" }).firestore();
+
+  await assertSucceeds(setDoc(doc(customerDb, "users", "customer-1"), {
+    providerStatus: "pending",
+    providerRequestedAt: "2026-12-06T10:00:00.000Z",
+  }, { merge: true }));
+  await assertFails(setDoc(doc(customerDb, "users", "customer-1"), {
+    role: "mechanic",
+    providerStatus: "approved",
+  }, { merge: true }));
+});
+
+
 
 test("mechanics can register only their own private push device tokens", async () => {
   await seed();
