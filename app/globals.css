@@ -2,48 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-::selection {
-  background: #f59e0b;
-  color: #0b1220;
+:root {
+  color-scheme: light;
+  --vahanova-ink: #203a46;
+  --vahanova-muted: #687b80;
+  --vahanova-teal: #176e70;
+  --vahanova-border: #dce6e1;
+  --vahanova-canvas: #f5f8f6;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  background: var(--vahanova-canvas);
+  color: var(--vahanova-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0b1220;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e2a45;
-  border-radius: 8px;
-}
+::selection { background: #d8eee6; color: #173b40; }
 
-/* Leaflet tracking markers */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #edf2ef; }
+::-webkit-scrollbar-thumb { background: #b9cbc3; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #8eaaa0; }
+
+/* Legacy utility classes are intentionally softened so every existing
+   customer, provider and account screen follows the same light design system. */
+.text-gray-100 { color: #263f49 !important; }
+.text-gray-200 { color: #344e57 !important; }
+.text-gray-300 { color: #50666d !important; }
+.text-gray-400 { color: #687b80 !important; }
+.text-gray-500 { color: #78898d !important; }
+.text-gray-600 { color: #8b999b !important; }
+.hover\:text-white:hover { color: #176e70 !important; }
+.hover\:border-white\/30:hover { border-color: #8dbbb0 !important; }
+.border-white\/5 { border-color: #e3ebe7 !important; }
+.bg-white\/5 { background-color: #f2f6f3 !important; }
+.bg-white\/10 { background-color: #edf4f0 !important; }
+
+input, select, textarea {
+  color: #203a46;
+  background-color: #ffffff;
+  border-color: #d5e1db;
+}
+input::placeholder, textarea::placeholder { color: #94a3a2; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #4c9b8d;
+  box-shadow: 0 0 0 3px rgba(39, 135, 127, 0.12);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: #176e70; }
+
+/* Leaflet tracking map uses the normal light OpenStreetMap tiles. */
 .leaflet-container {
-  background: #0b1220;
+  background: #eef3ef;
+  color: #203a46;
   font-family: inherit;
 }
-/* OpenStreetMap tiles are light; invert them so the map matches the dark UI */
-.vp-map .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.7);
-}
+.vp-map .leaflet-tile-pane { filter: none; }
 .vp-map .leaflet-control-attribution {
-  background: rgba(11, 18, 32, 0.8);
-  color: #6b7280;
+  background: rgba(255, 255, 255, 0.9);
+  color: #647777;
   font-size: 10px;
 }
-.vp-map .leaflet-control-attribution a {
-  color: #9ca3af;
-}
+.vp-map .leaflet-control-attribution a { color: #176e70; }
 .vp-map .leaflet-control-zoom a {
-  background: #182338;
-  color: #e5e7eb;
-  border-color: #1e2a45;
+  background: #ffffff;
+  color: #203a46;
+  border-color: #dce6e1;
 }
 .vp-marker {
   display: flex;
@@ -55,30 +82,19 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  border: 3px solid #0b1220;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 12px rgba(23, 110, 112, 0.35);
 }
 
-/* The passport is handed to a buyer or an insurer, so printing flips the dark UI
-   to black-on-white and drops the app chrome. */
-@page {
-  margin: 14mm;
-}
+/* Printable passport stays clean and ink-friendly. */
+@page { margin: 14mm; }
 @media print {
-  aside,
-  header,
-  .print-hide {
-    display: none !important;
-  }
-  [class~="md:ml-64"] {
-    margin-left: 0 !important;
-  }
+  aside, header, .print-hide { display: none !important; }
+  [class~="md:ml-64"] { margin-left: 0 !important; }
   * {
     background: #fff !important;
     color: #111827 !important;
     box-shadow: none !important;
   }
-  [class*="border"] {
-    border-color: #d1d5db !important;
-  }
+  [class*="border"] { border-color: #d1d5db !important; }
 }
