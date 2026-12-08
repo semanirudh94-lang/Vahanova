@@ -86,6 +86,19 @@ export default function AppShell({ items, active, children }) {
             <LogOut className="h-5 w-5" />
           </button>
         </div>
+        <nav aria-label="Mobile navigation" className="flex gap-2 overflow-x-auto border-b border-[#E1E9E4] bg-white px-3 py-2 md:hidden">
+          {items.map((n) => (
+            <Link
+              key={n.label}
+              href={n.href}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                n.label === active ? "bg-[#E6F2ED] text-[#176E70]" : "bg-[#F5F8F6] text-[#687B80]"
+              }`}
+            >
+              <n.icon className="h-3.5 w-3.5" /> {n.label}
+            </Link>
+          ))}
+        </nav>
 
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E1E9E4] bg-white/90 px-4 py-4 backdrop-blur-xl sm:px-6">
           <div>
