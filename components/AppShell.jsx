@@ -33,7 +33,7 @@ export default function AppShell({ items, active, children }) {
   if (!user) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#F5F8F6] px-4 text-center">
-        <Brand markClass="h-12 w-12" textClass="text-2xl" />
+        <Brand markClass="h-12 w-[120px] max-w-none" textClass="text-2xl" />
         <div className="w-full max-w-md rounded-3xl border border-[#DCE6E1] bg-white p-8 shadow-soft">
           <h1 className="text-2xl font-extrabold text-[#203A46]">Please sign in</h1>
           <p className="mt-2 text-sm text-[#718187]">Sign in to view your account and vehicle services.</p>
@@ -81,7 +81,7 @@ export default function AppShell({ items, active, children }) {
 
       <div className="min-w-0 flex-1 md:ml-64">
         <div className="flex items-center gap-2 border-b border-[#E1E9E4] bg-white px-4 py-3 md:hidden">
-          <Link href="/"><Brand markClass="h-7 w-7" textClass="text-base" /></Link>
+          <Link href="/"><Brand markClass="h-8 w-[100px] max-w-none" textClass="text-base" /></Link>
           <button onClick={signOut} className="ml-auto rounded-lg p-2 text-[#718187] hover:bg-[#F3F7F4]" aria-label="Logout">
             <LogOut className="h-5 w-5" />
           </button>
