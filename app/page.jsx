@@ -90,8 +90,8 @@ export default function Home() {
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5F2ED] text-[#247B72]"><ShieldCheck className="h-6 w-6" /></span>
                 <span><strong className="block text-sm text-[#203A46]">Vehicle Passport</strong><span className="mt-0.5 block text-xs text-[#718087]">Your service story, organised</span></span>
               </div>
-              <div className="absolute -right-2 top-8 hidden items-center gap-2 rounded-xl border border-[#26343B] bg-[#111820] px-4 py-3 text-white shadow-[0_12px_30px_rgba(0,0,0,0.28)] sm:flex">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#26343B] text-[#F5CB83]"><Zap className="h-4 w-4" /></span>
+              <div className="absolute -right-2 top-8 hidden items-center gap-2 rounded-xl border border-[#343434] bg-[#050505] px-4 py-3 text-white shadow-[0_14px_34px_rgba(0,0,0,0.38)] sm:flex">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#202020] text-[#F5CB83]"><Zap className="h-4 w-4" /></span>
                 <span className="text-xs font-bold text-white">Roadside assistance</span>
               </div>
             </div>
