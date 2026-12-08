@@ -1,7 +1,7 @@
 {
   "name": "VAHANOVA — Every journey, taken care of.",
   "short_name": "VAHANOVA",
-  "description": "Doorstep and emergency vehicle service in Dehradun with photo and bill proof, plus a digital vehicle passport for insurance, PUC and fitness dates.",
+  "description": "Vehicle servicing, roadside assistance and a digital vehicle passport with VAHANOVA.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -10,8 +10,8 @@
   "orientation": "portrait",
   "lang": "en-IN",
   "dir": "ltr",
-  "background_color": "#0B1220",
-  "theme_color": "#0B1220",
+  "background_color": "#F5F8F6",
+  "theme_color": "#F5F8F6",
   "icons": [
     {
       "src": "/icon-192.png",
