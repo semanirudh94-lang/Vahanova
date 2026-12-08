@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { User, Wrench } from "lucide-react";
+import { User, Wrench, ShieldCheck } from "lucide-react";
 import Brand from "@/components/Brand";
 import { isLive } from "@/lib/db";
 
 export const authInput =
-  "w-full rounded-lg border border-navy-border bg-navy px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-brand-blue";
+  "w-full rounded-xl border border-[#D5E1DB] bg-white px-4 py-3.5 text-sm text-[#203A46] outline-none placeholder:text-[#94A3A2] focus:border-[#4C9B8D] focus:ring-4 focus:ring-[#27877F]/10";
 
 function GoogleG() {
   return (
@@ -21,7 +21,7 @@ function GoogleG() {
 
 export function RoleTabs({ role, onChange, disabled }) {
   return (
-    <div className="mt-6 grid grid-cols-2 gap-2 rounded-lg bg-navy p-1">
+    <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl bg-[#F0F5F1] p-1.5">
       {[
         { key: "customer", label: "Customer", icon: User },
         { key: "mechanic", label: "Service Provider", icon: Wrench },
@@ -31,8 +31,8 @@ export function RoleTabs({ role, onChange, disabled }) {
           type="button"
           disabled={disabled}
           onClick={() => onChange(t.key)}
-          className={`flex items-center justify-center gap-2 rounded-md py-2.5 text-sm font-medium transition disabled:opacity-60 ${
-            role === t.key ? "bg-brand-blue text-white" : "text-gray-400"
+          className={`flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold transition disabled:opacity-60 ${
+            role === t.key ? "bg-white text-[#176E70] shadow-sm ring-1 ring-[#DCE6E1]" : "text-[#718187] hover:text-[#31535A]"
           }`}
         >
           <t.icon className="h-4 w-4" /> {t.label}
@@ -42,41 +42,42 @@ export function RoleTabs({ role, onChange, disabled }) {
   );
 }
 
-// Both auth screens need the same frame, or their styles drift apart.
 export default function AuthShell({ title, subtitle, role, onRole, google, waiting, children, footer }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-      <Link href="/" className="mb-8 flex items-center gap-3">
-        <Brand markClass="h-10 w-auto" textClass="text-2xl" />
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_15%_15%,#E3F0E9,transparent_30%),linear-gradient(135deg,#F7FAF8,#EEF4F0)] px-4 py-12">
+      <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#DCECE4]/70 blur-3xl" />
+      <Link href="/" className="relative mb-8 flex items-center gap-3">
+        <Brand markClass="h-11 w-11" textClass="text-2xl" />
       </Link>
 
-      <div className="w-full max-w-md rounded-2xl border border-navy-border bg-navy-light p-7">
-        <h1 className="text-xl font-bold">{title}</h1>
-        <p className="mt-1 text-sm text-gray-400">{subtitle}</p>
+      <section className="relative w-full max-w-md rounded-3xl border border-white bg-white/95 p-7 shadow-[0_24px_70px_rgba(28,65,57,0.12)] sm:p-8">
+        <div className="mb-6 flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F2ED] text-[#176E70]"><ShieldCheck className="h-5 w-5" /></span>
+          <div>
+            <h1 className="text-xl font-extrabold text-[#203A46]">{title}</h1>
+            <p className="mt-1 text-sm leading-6 text-[#718187]">{subtitle}</p>
+          </div>
+        </div>
 
         {waiting ? (
-          <div className="mt-6 flex items-center gap-3 rounded-lg border border-navy-border bg-navy px-4 py-4 text-sm text-gray-300">
-            <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-navy-border border-t-brand-amber" />
+          <div className="mt-6 flex items-center gap-3 rounded-xl border border-[#DCE6E1] bg-[#F6F9F7] px-4 py-4 text-sm text-[#52666D]">
+            <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-[#DCE6E1] border-t-[#D9A441]" />
             Finishing your Google sign-in…
           </div>
         ) : (
           <>
             <RoleTabs role={role} onChange={onRole} disabled={google?.disabled} />
-
             {children}
-
             {google && isLive && (
               <>
-                <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-wide text-gray-500">
-                  <span className="h-px flex-1 bg-navy-border" />
-                  or
-                  <span className="h-px flex-1 bg-navy-border" />
+                <div className="my-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wide text-[#8A999A]">
+                  <span className="h-px flex-1 bg-[#E3EBE7]" /> or <span className="h-px flex-1 bg-[#E3EBE7]" />
                 </div>
                 <button
                   type="button"
                   onClick={google.onClick}
                   disabled={google.disabled}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-navy-border py-3 text-sm font-medium text-gray-200 transition hover:border-white/30 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE6E1] bg-white py-3.5 text-sm font-semibold text-[#405A62] transition hover:bg-[#F7FAF8] disabled:opacity-60"
                 >
                   <GoogleG /> {google.label}
                 </button>
@@ -86,13 +87,12 @@ export default function AuthShell({ title, subtitle, role, onRole, google, waiti
         )}
 
         {footer}
-
-        <p className="mt-5 rounded-lg bg-brand-amber/10 px-3 py-2 text-center text-xs text-brand-amber">
+        <p className="mt-5 rounded-xl bg-[#FFF7E8] px-3 py-2.5 text-center text-xs leading-5 text-[#916C32]">
           {isLive
-            ? "Live mode — all bookings and service records are stored in your Firebase database."
+            ? "Live mode — bookings and service records are stored in your Firebase database."
             : "Demo mode — data is saved in this browser only."}
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
