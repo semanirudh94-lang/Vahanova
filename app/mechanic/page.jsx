@@ -74,6 +74,7 @@ export default function Mechanic() {
   const [cardError, setCardError] = useState("");
   const [billing, setBilling] = useState(null);
   const [bill, setBill] = useState({ parts: [{ name: "", qty: 1, price: 0 }], labour: "", warrantyDays: "", note: "", paymentMode: "" });
+  const [billError, setBillError] = useState("");
   const gps = useLocation();
 
   async function refresh() {
@@ -179,10 +180,26 @@ export default function Mechanic() {
 
   async function saveBill() {
     if (!bill.paymentMode) return;
-    await completeBooking(billing.id, bill);
-    setBilling(null);
-    setBill({ parts: [{ name: "", qty: 1, price: 0 }], labour: "", warrantyDays: "", note: "", paymentMode: "" });
-    refresh();
+    const incompletePart = bill.parts.some((p) => !String(p.name || "").trim() && (Number(p.price) > 0 || Number(p.qty) > 1));
+    if (incompletePart) {
+      setBillError("Add a name for each part with a price, or remove the empty row.");
+      return;
+    }
+    const cleanParts = bill.parts.filter((p) => String(p.name || "").trim());
+    const total = cleanParts.reduce((sum, p) => sum + (Number(p.qty) || 0) * (Number(p.price) || 0), 0) + (Number(bill.labour) || 0);
+    if (total <= 0) {
+      setBillError("Enter at least one part charge or a labour charge before completing the bill.");
+      return;
+    }
+    setBillError("");
+    try {
+      await completeBooking(billing.id, { ...bill, parts: cleanParts });
+      setBilling(null);
+      setBill({ parts: [{ name: "", qty: 1, price: 0 }], labour: "", warrantyDays: "", note: "", paymentMode: "" });
+      refresh();
+    } catch (error) {
+      setBillError(error?.message || "Bill could not be saved. Please try again.");
+    }
   }
 
   function openCard() {
@@ -338,6 +355,10 @@ export default function Mechanic() {
             <p className="mt-1 text-sm text-gray-400">
               {billing.service || billing.problem} · {billing.vehicleNumber}
             </p>
+            <div className="mt-4 flex items-center justify-between rounded-lg border border-navy-border bg-navy p-3 text-sm">
+              <span className="text-gray-400">Listed rate / initial quote</span>
+              <span className="font-semibold text-white">{Number(billing.amount) > 0 ? `₹${billing.amount}` : "Quote after inspection"}</span>
+            </div>
 
             <div className="mt-5 space-y-2">
               <p className="text-sm font-medium text-gray-300">Parts used</p>
@@ -390,7 +411,7 @@ export default function Mechanic() {
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-xs text-gray-400">Labour charge (₹)</label>
-                <input className={inputCls} type="number" value={bill.labour} onChange={(e) => setBill({ ...bill, labour: e.target.value })} />
+                <input className={inputCls} type="number" min="0" value={bill.labour} onChange={(e) => { setBillError(""); setBill({ ...bill, labour: e.target.value }); }} />
               </div>
               <div>
                 <label className="mb-1 block text-xs text-gray-400">Warranty you offer (days)</label>
@@ -429,10 +450,20 @@ export default function Mechanic() {
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between rounded-lg bg-navy p-4 text-sm">
-              <span className="text-gray-400">Total for this job (parts + labour)</span>
-              <span className="text-xl font-extrabold text-brand-amber">₹{partsTotal + (Number(bill.labour) || 0)}</span>
+            <div className="mt-5 space-y-2 rounded-lg bg-navy p-4 text-sm">
+              <div className="flex justify-between text-gray-400"><span>Parts total</span><span>₹{partsTotal}</span></div>
+              <div className="flex justify-between text-gray-400"><span>Labour</span><span>₹{Number(bill.labour) || 0}</span></div>
+              <div className="flex items-center justify-between border-t border-white/10 pt-3">
+                <span className="font-semibold text-white">Final bill total</span>
+                <span className="text-xl font-extrabold text-brand-amber">₹{partsTotal + (Number(bill.labour) || 0)}</span>
+              </div>
+              {Number(billing.amount) > 0 && partsTotal + (Number(bill.labour) || 0) !== Number(billing.amount) && (
+                <p className="text-xs leading-5 text-gray-400">
+                  Final bill differs from the listed rate. Explain any extra parts or work in the notes and discuss the revised total with the customer before completing.
+                </p>
+              )}
             </div>
+            {billError && <p role="alert" className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{billError}</p>}
 
             <div className="mt-5 flex gap-3">
               <button
