@@ -27,8 +27,6 @@ function useLeaflet(el, onClick) {
     }).addTo(map);
     map.on("click", (e) => clickRef.current?.([Number(e.latlng.lat.toFixed(5)), Number(e.latlng.lng.toFixed(5))]));
     g.current.map = map;
-    // The map is often mounted while its container is still sizing, which leaves
-    // grey tiles until the next pan.
     setTimeout(() => map.invalidateSize(), 200);
     const onResize = () => map.invalidateSize();
     window.addEventListener("resize", onResize);
@@ -42,8 +40,6 @@ function useLeaflet(el, onClick) {
   return g;
 }
 
-// Real pins, and the real streets between them when a route was fetched.
-// Nothing is drawn between two points that no route was found for.
 export default function TrackMap({ from, to, route, fromLabel = "Provider base", toLabel = "Your location", clickable = false, height = "h-72 sm:h-96" }) {
   const el = useRef(null);
   const g = useLeaflet(el, clickable ? (p) => g.current.onChange?.(p) : null);
@@ -57,22 +53,19 @@ export default function TrackMap({ from, to, route, fromLabel = "Provider base",
     g.current.layer = layer;
     const bounds = [];
     if (to) {
-      L.marker(to, { icon: pin("#F59E0B") }).bindTooltip(toLabel, { direction: "top" }).addTo(layer);
+      L.marker(to, { icon: pin("#D9A441") }).bindTooltip(toLabel, { direction: "top" }).addTo(layer);
       bounds.push(to);
     }
     if (from) {
-      L.marker(from, { icon: pin("#2563EB") }).bindTooltip(fromLabel, { direction: "top" }).addTo(layer);
+      L.marker(from, { icon: pin("#176E70") }).bindTooltip(fromLabel, { direction: "top" }).addTo(layer);
       bounds.push(from);
     }
     if (path) {
-      L.polyline(path, { color: "#F59E0B", weight: 5, opacity: 0.85 }).addTo(layer);
+      L.polyline(path, { color: "#27877F", weight: 5, opacity: 0.9 }).addTo(layer);
       bounds.push(...path);
     }
-    if (bounds.length > 1) {
-      map.fitBounds(L.latLngBounds(bounds).pad(0.15));
-    } else if (bounds.length === 1) {
-      map.setView(bounds[0], 15);
-    }
+    if (bounds.length > 1) map.fitBounds(L.latLngBounds(bounds).pad(0.15));
+    else if (bounds.length === 1) map.setView(bounds[0], 15);
   }, [JSON.stringify(from), JSON.stringify(to), JSON.stringify(path), fromLabel, toLabel]);
 
   useEffect(() => {
@@ -82,7 +75,6 @@ export default function TrackMap({ from, to, route, fromLabel = "Provider base",
   return <div ref={el} className={`vp-map ${height} w-full overflow-hidden rounded-2xl border border-navy-border`} />;
 }
 
-// Click or drag to place the pin a provider or customer wants to be found at.
 export function PinPicker({ point, onChange, center = CITY_CENTER, height = "h-56", emptyHint = "Tap the map where customers should find you." }) {
   const el = useRef(null);
   const g = useLeaflet(el, (p) => onChange(p));
@@ -92,7 +84,7 @@ export function PinPicker({ point, onChange, center = CITY_CENTER, height = "h-5
     if (!map) return;
     if (g.current.drag) map.removeLayer(g.current.drag);
     if (point) {
-      const m = L.marker(point, { icon: pin("#2563EB"), draggable: true }).addTo(map);
+      const m = L.marker(point, { icon: pin("#176E70"), draggable: true }).addTo(map);
       m.on("dragend", () => {
         const p = m.getLatLng();
         onChange([Number(p.lat.toFixed(5)), Number(p.lng.toFixed(5))]);
@@ -107,9 +99,7 @@ export function PinPicker({ point, onChange, center = CITY_CENTER, height = "h-5
   return (
     <div>
       <div ref={el} className={`vp-map ${height} w-full overflow-hidden rounded-xl border border-navy-border`} />
-      <p className="mt-2 text-xs text-gray-500">
-        {point ? "Drag the pin or tap another spot to move it." : emptyHint}
-      </p>
+      <p className="mt-2 text-xs text-gray-500">{point ? "Drag the pin or tap another spot to move it." : emptyHint}</p>
     </div>
   );
 }
