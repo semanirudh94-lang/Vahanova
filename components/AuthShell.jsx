@@ -47,7 +47,7 @@ export default function AuthShell({ title, subtitle, role, onRole, google, waiti
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_15%_15%,#E3F0E9,transparent_30%),linear-gradient(135deg,#F7FAF8,#EEF4F0)] px-4 py-12">
       <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#DCECE4]/70 blur-3xl" />
       <Link href="/" className="relative mb-8 flex items-center gap-3">
-        <Brand markClass="h-11 w-11" textClass="text-2xl" />
+        <Brand markClass="h-11 w-[120px] max-w-none" textClass="text-2xl" />
       </Link>
 
       <section className="relative w-full max-w-md rounded-3xl border border-white bg-white/95 p-7 shadow-[0_24px_70px_rgba(28,65,57,0.12)] sm:p-8">
