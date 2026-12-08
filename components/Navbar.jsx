@@ -21,7 +21,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#E5ECE8] bg-white/90 text-[#203A46] shadow-[0_2px_18px_rgba(25,55,55,0.04)] backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Vahanova home">
-          <Brand />
+          <Brand markClass="h-10 w-[68px] object-contain" textClass="text-lg" />
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
