@@ -161,7 +161,7 @@ export default function Emergency() {
                         onClick={() => setForm({ ...form, vehicle: v })}
                         className={`rounded-lg border px-4 py-2 text-sm transition ${
                           form.vehicle === v
-                            ? "border-brand-blue bg-brand-blue/10 font-semibold text-white"
+                            ? "border-[#27877F] bg-[#EAF4F0] font-semibold text-[#176E70]"
                             : "border-navy-border bg-navy text-gray-300 hover:border-white/30"
                         }`}
                       >
@@ -312,7 +312,7 @@ export default function Emergency() {
                   <Link href="/dashboard" className="rounded-lg border border-navy-border px-5 py-2.5 text-sm font-medium text-gray-200 hover:border-white/30">
                     Track on my dashboard
                   </Link>
-                  <button onClick={() => setStep("form")} className="rounded-lg px-5 py-2.5 text-sm text-gray-400 hover:text-white">
+                  <button onClick={() => setStep("form")} className="rounded-lg px-5 py-2.5 text-sm text-[#60747A] hover:text-[#176E70]">
                     Raise another request
                   </button>
                 </div>
