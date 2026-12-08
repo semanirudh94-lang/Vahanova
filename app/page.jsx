@@ -11,10 +11,10 @@ import InstallButton from "@/components/InstallButton";
 import { SITE, WA_LINK } from "@/data/site";
 
 const features = [
-  { icon: Siren, title: "Roadside emergency help", desc: "Request help for a breakdown, puncture, battery issue or fuel need and share your location.", tone: "blue" },
-  { icon: Wrench, title: "Vehicle servicing", desc: "Compare provider rate cards and choose garage, pickup or doorstep service where available.", tone: "teal" },
-  { icon: Fingerprint, title: "Digital Vehicle Passport", desc: "Keep service records, parts, invoices and important vehicle documents together.", tone: "amber" },
-  { icon: Package, title: "Clear service records", desc: "See who worked on your vehicle and keep the job details in one convenient place.", tone: "violet" },
+  { icon: Siren, title: "Roadside emergency help", desc: "Request help for a breakdown, puncture, battery issue or fuel need and share your location.", href: "/emergency" },
+  { icon: Wrench, title: "Vehicle servicing", desc: "Compare provider rate cards and choose garage, pickup or doorstep service where available.", href: "/book" },
+  { icon: Fingerprint, title: "Digital Vehicle Passport", desc: "Keep service records, parts, invoices and important vehicle documents together.", href: "/passport" },
+  { icon: Package, title: "Clear service records", desc: "See who worked on your vehicle and keep the job details in one convenient place.", href: "/dashboard" },
 ];
 
 const steps = [
@@ -114,12 +114,12 @@ export default function Home() {
             <p className="mt-4 text-base leading-7 text-[#718087]">Useful tools for everyday servicing and the unexpected moments on the road.</p>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((f) => <article key={f.title} className="group rounded-2xl border border-[#E2EAE6] bg-white p-6 shadow-[0_5px_24px_rgba(30,58,58,0.035)] transition hover:-translate-y-1 hover:border-[#B9D8D0] hover:shadow-[0_18px_40px_rgba(30,78,72,0.09)]">
+            {features.map((f) => <Link href={f.href} key={f.title} className="group block rounded-2xl border border-[#E2EAE6] bg-white p-6 shadow-[0_5px_24px_rgba(30,58,58,0.035)] transition hover:-translate-y-1 hover:border-[#B9D8D0] hover:shadow-[0_18px_40px_rgba(30,78,72,0.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#27877F]">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF4F0] text-[#247B72] transition group-hover:bg-[#DCEFE8]"><f.icon className="h-6 w-6" /></span>
               <h3 className="mt-5 text-base font-bold text-[#203A46]">{f.title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#748187]">{f.desc}</p>
-              <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#27877F]">Explore <ArrowUpRight className="h-3.5 w-3.5" /></span>
-            </article>)}
+              <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#27877F]">Explore <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+            </Link>)}
           </div>
         </section>
 
@@ -178,7 +178,7 @@ export default function Home() {
               <div className="p-7 sm:p-8"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#27877F]">For businesses</span><h2 className="mt-3 text-2xl font-extrabold text-[#193442]">Fleet & business support</h2><p className="mt-3 text-sm leading-7 text-[#718087]">Explore vehicle servicing support for delivery hubs, rental fleets and business vehicles. Discuss service requirements and scheduling with our team.</p><a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-bold text-[#217B75]">Discuss your fleet <ArrowUpRight className="h-4 w-4" /></a></div>
             </article>
             <article id="mechanics" className="overflow-hidden rounded-2xl border border-[#E3EAE6] bg-[#F8FAF8]">
-              <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c8b12b?auto=format&fit=crop&w=1000&q=80" alt="Vehicle service professional working in a workshop" className="h-52 w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85" alt="Vehicle service professional working in a workshop" className="h-52 w-full object-cover" />
               <div className="p-7 sm:p-8"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#27877F]">For service providers</span><h2 className="mt-3 text-2xl font-extrabold text-[#193442]">Grow your service business</h2><p className="mt-3 text-sm leading-7 text-[#718087]">Create a provider profile, publish your own rate card and connect with customers looking for vehicle services in your area.</p><ul className="mt-4 space-y-2 text-xs font-medium text-[#5E7075]"><li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-[#27877F]" /> You set your service prices</li><li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-[#27877F]" /> Choose the services you offer</li></ul><Link href="/signup?role=mechanic" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#176E70] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#125D60]">Join as a provider <ArrowRight className="h-4 w-4" /></Link></div>
             </article>
           </div>
