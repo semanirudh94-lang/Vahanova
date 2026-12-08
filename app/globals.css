@@ -21,23 +21,24 @@ body {
 }
 
 ::selection { background: #d8eee6; color: #173b40; }
-
 ::-webkit-scrollbar { width: 9px; }
 ::-webkit-scrollbar-track { background: #edf2ef; }
 ::-webkit-scrollbar-thumb { background: #b9cbc3; border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: #8eaaa0; }
 
-/* Legacy utility classes are intentionally softened so every existing
-   customer, provider and account screen follows the same light design system. */
+/* Keep legacy page utilities readable after the shared light-theme migration. */
 .text-gray-100 { color: #263f49 !important; }
 .text-gray-200 { color: #344e57 !important; }
 .text-gray-300 { color: #50666d !important; }
 .text-gray-400 { color: #687b80 !important; }
 .text-gray-500 { color: #78898d !important; }
 .text-gray-600 { color: #8b999b !important; }
+.text-green-400 { color: #21805d !important; }
+.text-red-300, .text-red-400 { color: #b94b42 !important; }
+.text-brand-amber { color: #94651d !important; }
 .hover\:text-white:hover { color: #176e70 !important; }
 .hover\:border-white\/30:hover { border-color: #8dbbb0 !important; }
-.border-white\/5 { border-color: #e3ebe7 !important; }
+.border-white\/5, .border-white\/10 { border-color: #e3ebe7 !important; }
 .bg-white\/5 { background-color: #f2f6f3 !important; }
 .bg-white\/10 { background-color: #edf4f0 !important; }
 
@@ -86,7 +87,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: #176e70; }
   box-shadow: 0 0 12px rgba(23, 110, 112, 0.35);
 }
 
-/* Printable passport stays clean and ink-friendly. */
 @page { margin: 14mm; }
 @media print {
   aside, header, .print-hide { display: none !important; }
