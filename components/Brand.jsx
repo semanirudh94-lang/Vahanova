@@ -5,7 +5,7 @@ export default function Brand({ markClass = "h-10 w-auto max-w-[170px]", textCla
       alt="VAHANOVA"
       width={583}
       height={344}
-      className={`block shrink-0 object-contain object-left brightness-0 ${markClass}`}
+      className={`block shrink-0 object-contain object-left brightness-0 max-md:invert ${markClass}`}
     />
   );
 }
