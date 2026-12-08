@@ -145,22 +145,26 @@ export default function Passport() {
                       <p className="mt-1 text-xs text-gray-500">
                         {r.date} · #{r.bookingCode} · {r.mechanicName}
                       </p>
-                      {r.parts?.length > 0 && (
-                        <div className="mt-3 space-y-1 border-t border-white/5 pt-3 text-xs">
-                          {r.parts.map((p, i) => (
-                            <div key={i} className="flex justify-between">
-                              <span className="text-gray-400">
-                                {p.name} × {p.qty}
-                              </span>
-                              <span>₹{p.qty * p.price}</span>
-                            </div>
-                          ))}
-                          <div className="flex justify-between border-t border-white/5 pt-1 font-medium">
-                            <span className="text-gray-400">Labour</span>
-                            <span>₹{r.labour}</span>
+                      <div className="mt-3 space-y-2 border-t border-white/5 pt-3 text-xs">
+                        <div className="flex justify-between font-medium text-gray-300"><span>Original listed rate</span><span>{Number(r.quotedAmount) > 0 ? `₹${r.quotedAmount}` : "Quote after inspection"}</span></div>
+                        {r.parts?.map((p, i) => (
+                          <div key={i} className="flex justify-between">
+                            <span className="text-gray-400">{p.name} × {p.qty}</span>
+                            <span>₹{p.qty * p.price}</span>
                           </div>
+                        ))}
+                        <div className="flex justify-between">
+                          <span className="text-gray-400">Parts total</span>
+                          <span>₹{(r.parts || []).reduce((sum, p) => sum + (Number(p.qty) || 0) * (Number(p.price) || 0), 0)}</span>
                         </div>
-                      )}
+                        <div className="flex justify-between">
+                          <span className="text-gray-400">Labour</span>
+                          <span>₹{r.labour || 0}</span>
+                        </div>
+                        <div className="flex justify-between border-t border-white/5 pt-2 font-semibold text-white">
+                          <span>Final bill</span><span>₹{r.total}</span>
+                        </div>
+                      </div>
                       {r.note && <p className="mt-2 text-xs italic text-gray-500">{r.note}</p>}
 
                       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-navy-lighter px-3 py-2 text-xs">
@@ -180,11 +184,7 @@ export default function Passport() {
                       </div>
 
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {r.parts?.length > 0 && (
-                          <span className="rounded bg-navy-lighter px-2 py-1 text-[11px] text-gray-300">
-                            Parts and labour itemised
-                          </span>
-                        )}
+                        <span className="rounded bg-navy-lighter px-2 py-1 text-[11px] text-gray-300">Itemised invoice</span>
                         {r.warrantyDays > 0 && (
                           <span className="rounded bg-navy-lighter px-2 py-1 text-[11px] text-gray-300">
                             {r.warrantyDays}-day warranty from {r.mechanicName}
