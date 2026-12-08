@@ -26,7 +26,7 @@ const VEHICLES = ["Bike", "Scooter", "Car"];
 const TIMELINE = ["Request placed", "Provider accepted", "On the way", "Work in progress", "Completed"];
 
 const inputCls =
-  "w-full rounded-lg border border-navy-border bg-navy px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-brand-blue";
+  "w-full rounded-xl border border-[#D5E1DC] bg-white px-4 py-3 text-sm text-[#203A46] outline-none placeholder:text-[#87969A] focus:border-[#27877F] focus:ring-2 focus:ring-[#27877F]/15";
 
 export default function Emergency() {
   const [step, setStep] = useState("form");
@@ -96,13 +96,13 @@ export default function Emergency() {
   const whereShown = form.location || (loc.point ? "GPS pin shared" : "");
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-white/5 bg-navy-light">
+    <div className="min-h-screen bg-[#F5F8F6] text-[#203A46]">
+      <header className="border-b border-[#E1EAE5] bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <Brand markClass="h-6 w-auto" textClass="text-base" />
           </Link>
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-white">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60747A] hover:text-[#176E70]">
             <ArrowLeft className="h-4 w-4" /> Back to home
           </Link>
         </div>
@@ -112,7 +112,7 @@ export default function Emergency() {
         {step === "needlogin" ? (
           <div className="rounded-xl border border-navy-border bg-navy-light p-8 text-center">
             <h2 className="text-xl font-bold">Sign in to send this request</h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-[#60747A]">
               Your request and its status are saved against your account.
             </p>
             <Link href="/login" className="mt-5 inline-block rounded-lg bg-brand-amber px-6 py-3 font-semibold text-navy">
@@ -161,7 +161,7 @@ export default function Emergency() {
                         onClick={() => setForm({ ...form, vehicle: v })}
                         className={`rounded-lg border px-4 py-2 text-sm transition ${
                           form.vehicle === v
-                            ? "border-brand-blue bg-brand-blue/10 font-semibold text-white"
+                            ? "border-[#27877F] bg-[#EAF4F0] font-semibold text-[#176E70]"
                             : "border-navy-border bg-navy text-gray-300 hover:border-white/30"
                         }`}
                       >
@@ -214,7 +214,7 @@ export default function Emergency() {
                 >
                   Request Emergency Help
                 </button>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#718087]">
                   The request stays open until a provider accepts it. If it is urgent, call {SITE.phoneDisplay} as
                   well.
                 </p>
@@ -228,7 +228,7 @@ export default function Emergency() {
                 <p className="mt-2 text-sm text-gray-400">
                   {form.problem} · {form.vehicle} · {whereShown}
                 </p>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#718087]">
                   This page updates on its own. Booking #{booking?.code}.
                 </p>
               </div>
@@ -277,7 +277,7 @@ export default function Emergency() {
                   >
                     <Navigation className="h-4 w-4" /> Track on map
                   </Link>
-                  <p className="mt-3 text-xs text-gray-500">
+                  <p className="mt-3 text-xs text-[#718087]">
                     The provider quotes the cost on the spot and is paid directly. VAHANOVA adds no fee to this job.
                   </p>
                 </div>
@@ -291,12 +291,12 @@ export default function Emergency() {
                         <li key={t} className="flex items-center gap-3">
                           <span
                             className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                              done ? "bg-brand-amber text-navy" : "bg-navy text-gray-600"
+                              done ? "bg-brand-amber text-[#203A46]" : "bg-[#EAF0EC] text-[#718087]"
                             }`}
                           >
                             {i + 1}
                           </span>
-                          <span className={done ? "text-sm font-medium text-white" : "text-sm text-gray-500"}>
+                          <span className={done ? "text-sm font-medium text-[#203A46]" : "text-sm text-[#718087]"}>
                             {t}
                             {i === (stageIndex >= 0 ? stageIndex : 1) && (
                               <span className="ml-2 text-xs text-brand-amber">now</span>
@@ -312,7 +312,7 @@ export default function Emergency() {
                   <Link href="/dashboard" className="rounded-lg border border-navy-border px-5 py-2.5 text-sm font-medium text-gray-200 hover:border-white/30">
                     Track on my dashboard
                   </Link>
-                  <button onClick={() => setStep("form")} className="rounded-lg px-5 py-2.5 text-sm text-gray-400 hover:text-white">
+                  <button onClick={() => setStep("form")} className="rounded-lg px-5 py-2.5 text-sm text-[#60747A] hover:text-[#176E70]">
                     Raise another request
                   </button>
                 </div>

@@ -9,15 +9,18 @@ module.exports = {
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#0B1220",
-          light: "#111A2E",
-          lighter: "#182338",
-          border: "#1E2A45",
+          DEFAULT: "#F5F8F6",
+          light: "#FFFFFF",
+          lighter: "#EAF1ED",
+          border: "#DCE6E1",
         },
         brand: {
-          blue: "#2563EB",
-          amber: "#F59E0B",
+          blue: "#176E70",
+          amber: "#D9A441",
         },
+      },
+      boxShadow: {
+        soft: "0 12px 35px rgba(28, 65, 57, 0.07)",
       },
     },
   },

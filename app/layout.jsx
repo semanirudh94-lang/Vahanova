@@ -5,18 +5,18 @@ import AIAssistant from "@/components/AIAssistant";
 export const metadata = {
   title: "VAHANOVA — Every journey, taken care of.",
   description:
-    "Doorstep and emergency vehicle service in Dehradun with photo and bill proof for every part, plus a digital vehicle passport that remembers your insurance, PUC and fitness dates. Works offline and installs like an app.",
+    "Find vehicle servicing and roadside assistance, connect with service providers and keep your digital vehicle history organised with VAHANOVA.",
   applicationName: "VAHANOVA",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     title: "VAHANOVA",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
 };
 
 export const viewport = {
-  themeColor: "#0B1220",
+  themeColor: "#F5F8F6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -25,7 +25,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="bg-navy text-white antialiased">
+      <body className="min-h-screen bg-[#F5F8F6] text-[#203A46] antialiased">
         {children}
         <AIAssistant />
         <ServiceWorker />
